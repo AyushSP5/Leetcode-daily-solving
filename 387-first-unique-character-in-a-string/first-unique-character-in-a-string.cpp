@@ -1,22 +1,17 @@
 class Solution {
 public:
     int firstUniqChar(string s) {
-
-        vector<int> arr(26, 0);
-
-        // Count frequency
-        for(int i = 0; i < s.size(); i++) {
-            arr[s[i] - 'a']++;
+        int arr[26]={0};
+        for(int i=0 ; i<s.size() ; i++){
+            int n=s[i]-'a';
+            arr[n]++;
         }
-
-        // Find first non-repeating character
-        for(int i = 0; i < s.size(); i++) {
-
-            if(arr[s[i] - 'a'] == 1) {
+        for(int i=0 ; i<s.size() ; i++){
+            int m=s[i]-'a';
+            if(arr[m]==1){
                 return i;
             }
         }
-
         return -1;
     }
 };
