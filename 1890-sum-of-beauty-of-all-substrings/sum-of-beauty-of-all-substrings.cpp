@@ -1,33 +1,32 @@
 class Solution {
 public:
     int beautySum(string s) {
-        vector<string> ans;
-        int fans=0;
-        for(int i = 0; i < s.size(); i++) {
-            for(int j = i; j < s.size(); j++) {
-                ans.push_back(s.substr(i, j-i+1));
-            }
-        }
-        for(int k=0 ; k<ans.size() ; k++){
-        int arr[26]={0};
-        for(int i=0 ; i<ans[k].size() ; i++){
-            int n=ans[k][i]-'a';
-            arr[n]++;
-        }
-        int max=0,min=500;
-        for(int i=0 ; i<26 ; i++){
-            
-            if(arr[i]>max && arr[i]!=0){
-                max=arr[i];
-            }
-            if(arr[i]<min && arr[i]!=0){
-                min=arr[i];
-            }
-        }
+        int n = s.size();
+        int ans = 0;
 
-        fans += max-min;
-
+        for(int i = 0; i < n; i++)
+        {
+            vector<int>vec(26, 0);
+            for(int j = i; j < n; j++)
+            {
+                vec[s[j] - 'a']++;
+                
+                int maxi = 0;
+                int mini = 1e9;
+                int cnt = 0;
+                for(int k = 0; k < 26; k++)
+                {
+                    if(vec[k] > 0)
+                    {
+                        cnt++;
+                        maxi = max(vec[k], maxi);
+                        mini = min(vec[k], mini);
+                    }
+                }
+                if(cnt >= 2)
+                ans += maxi - mini;
+            } 
         }
-        return fans;
+        return ans;
     }
 };
